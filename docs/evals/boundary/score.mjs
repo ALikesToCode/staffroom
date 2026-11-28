@@ -14,7 +14,7 @@
  *   docs/evals/boundary/raw-rules.json
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createServer } from 'vite';
 
@@ -311,14 +311,28 @@ try {
     arm4aRuns.push({ run: runIdx, ...r });
   }
 
+  const boundaryCommit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const fallbackCommit = execFileSync('git', ['rev-parse', '--short', 'submitted-fallback^{commit}'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const distAssetsDir = resolve(ROOT, 'dist/assets');
+  const boundaryBundle = existsSync(distAssetsDir)
+    ? readdirSync(distAssetsDir).find((f) => /^main-.*\.js$/.test(f)) ?? null
+    : null;
+
   const out = {
     generatedAt: new Date().toISOString(),
     casesCount: cases.length,
     detailsCount: cases.reduce((n, c) => n + c.details.length, 0),
     harmlessCount: cases.reduce((n, c) => n + c.harmless.length, 0),
-    arm1_cloudOnly: arm1,
-    arm2_fallbackRulesOnly: arm2,
+    arm1_cloudOnly: {
+      measuredOn: { source: 'raw cases.json baseline (no guard)' },
+      ...arm1,
+    },
+    arm2_fallbackRulesOnly: {
+      measuredOn: { commit: fallbackCommit, tag: 'submitted-fallback', bundle: 'main-BTrXdCy3.js' },
+      ...arm2,
+    },
     arm4a_boundaryRulesOnly: {
+      measuredOn: { commit: boundaryCommit, branch: 'boundary', bundle: boundaryBundle },
       runs: arm4aRuns,
       summary: arm4aRuns[0],
     },

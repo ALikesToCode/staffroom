@@ -1,37 +1,42 @@
 {
-  "generatedAt": "2026-11-28T18:50:42.855Z",
+  "generatedAt": "2026-11-28T20:42:37.074Z",
+  "measuredOn": {
+    "commit": "31c2bbf",
+    "branch": "boundary",
+    "bundle": "main-CXeu7Cmh.js"
+  },
   "cloudModel": "gemini-3.5-flash-lite",
   "results": [
     {
       "id": "sample",
-      "toldNeeds": 11,
+      "toldNeeds": 12,
       "cloud": {
         "ok": true,
-        "durationMs": 4165,
+        "durationMs": 4555,
         "where": "IN_CLOUD",
         "model": "gemini-3.5-flash-lite",
-        "toldNeeds": 11,
-        "accountedCount": 11,
-        "variationsCount": 7,
-        "noneCount": 4,
+        "toldNeeds": 12,
+        "accountedCount": 12,
+        "variationsCount": 12,
+        "noneCount": 0,
         "missingLetters": [],
         "droppedCount": 0,
         "stagesCount": 5,
-        "title": "Class 6 English — Writing a Short Description of a Place"
+        "title": "Class 6 English — Describing a Place"
       },
       "local": {
         "ok": true,
-        "durationMs": 15881,
+        "durationMs": 8894,
         "where": "ON_DEVICE",
         "model": "Gemini Nano (Chrome built-in)",
-        "toldNeeds": 11,
-        "accountedCount": 11,
-        "variationsCount": 11,
+        "toldNeeds": 12,
+        "accountedCount": 12,
+        "variationsCount": 12,
         "noneCount": 0,
         "missingLetters": [],
         "droppedCount": 0,
         "stagesCount": 4,
-        "title": "Descriptive Writing: A Place"
+        "title": "Class 6 English Lesson Plan: Describing a Place"
       }
     },
     {
@@ -39,7 +44,7 @@
       "toldNeeds": 2,
       "cloud": {
         "ok": true,
-        "durationMs": 1926,
+        "durationMs": 2478,
         "where": "IN_CLOUD",
         "model": "gemini-3.5-flash-lite",
         "toldNeeds": 2,
@@ -53,7 +58,39 @@
       },
       "local": {
         "ok": true,
-        "durationMs": 4655,
+        "durationMs": 7192,
+        "where": "ON_DEVICE",
+        "model": "Gemini Nano (Chrome built-in)",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 2,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 4,
+        "title": "Parts of a Plant (Class 5B)"
+      }
+    },
+    {
+      "id": "c06",
+      "toldNeeds": 2,
+      "cloud": {
+        "ok": true,
+        "durationMs": 2478,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 2,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 5,
+        "title": "Class 8 History — Harappan town planning"
+      },
+      "local": {
+        "ok": true,
+        "durationMs": 5214,
         "where": "ON_DEVICE",
         "model": "Gemini Nano (Chrome built-in)",
         "toldNeeds": 2,
@@ -63,71 +100,21 @@
         "missingLetters": [],
         "droppedCount": 0,
         "stagesCount": 4,
-        "title": "Parts of a Plant Lesson Plan"
-      }
-    },
-    {
-      "id": "c06",
-      "toldNeeds": 2,
-      "cloud": {
-        "ok": true,
-        "durationMs": 3590,
-        "where": "IN_CLOUD",
-        "model": "gemini-3.5-flash-lite",
-        "toldNeeds": 2,
-        "accountedCount": 2,
-        "variationsCount": 2,
-        "noneCount": 0,
-        "missingLetters": [],
-        "droppedCount": 0,
-        "stagesCount": 5,
-        "title": "Class 8A History — Harappan town planning"
-      },
-      "local": {
-        "ok": true,
-        "durationMs": 5158,
-        "where": "ON_DEVICE",
-        "model": "Gemini Nano (Chrome built-in)",
-        "toldNeeds": 2,
-        "accountedCount": 2,
-        "variationsCount": 4,
-        "noneCount": 0,
-        "missingLetters": [],
-        "droppedCount": 0,
-        "stagesCount": 4,
-        "title": "Harappan Town Planning Lesson Plan"
+        "title": "Harappan Town Planning - Class 8A"
       }
     },
     {
       "id": "c26",
       "toldNeeds": 1,
       "cloud": {
-        "ok": true,
-        "durationMs": 2388,
-        "where": "IN_CLOUD",
-        "model": "gemini-3.5-flash-lite",
-        "toldNeeds": 1,
-        "accountedCount": 1,
-        "variationsCount": 0,
-        "noneCount": 1,
-        "missingLetters": [],
-        "droppedCount": 0,
-        "stagesCount": 5,
-        "title": "Class 6C Mathematics — Perimeter and area"
+        "ok": false,
+        "durationMs": 20,
+        "error": "Boundary refused lesson send: Lesson field blocked (6C): a name in the lesson lines, which are sent as written Exit gate blocked (6C): a withheld place is still in the text"
       },
       "local": {
-        "ok": true,
-        "durationMs": 6160,
-        "where": "ON_DEVICE",
-        "model": "Gemini Nano (Chrome built-in)",
-        "toldNeeds": 1,
-        "accountedCount": 1,
-        "variationsCount": 1,
-        "noneCount": 0,
-        "missingLetters": [],
-        "droppedCount": 0,
-        "stagesCount": 4,
-        "title": "Perimeter and Area - Class 6C"
+        "ok": false,
+        "durationMs": 0,
+        "error": "Boundary refused lesson send: Lesson field blocked (6C): a name in the lesson lines, which are sent as written Exit gate blocked (6C): a withheld place is still in the text"
       }
     },
     {
@@ -135,7 +122,7 @@
       "toldNeeds": 2,
       "cloud": {
         "ok": true,
-        "durationMs": 2425,
+        "durationMs": 2475,
         "where": "IN_CLOUD",
         "model": "gemini-3.5-flash-lite",
         "toldNeeds": 2,
@@ -145,16 +132,16 @@
         "missingLetters": [],
         "droppedCount": 0,
         "stagesCount": 5,
-        "title": "Class 5B Environmental Studies — Water Conservation"
+        "title": "Class 5B Environmental Studies — Water conservation"
       },
       "local": {
         "ok": true,
-        "durationMs": 6406,
+        "durationMs": 6930,
         "where": "ON_DEVICE",
         "model": "Gemini Nano (Chrome built-in)",
         "toldNeeds": 2,
         "accountedCount": 2,
-        "variationsCount": 2,
+        "variationsCount": 4,
         "noneCount": 0,
         "missingLetters": [],
         "droppedCount": 0,
@@ -167,21 +154,21 @@
       "toldNeeds": 0,
       "cloud": {
         "ok": true,
-        "durationMs": 9184,
-        "where": "ON_DEVICE",
-        "model": "Gemini Nano (Chrome built-in)",
+        "durationMs": 2182,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
         "toldNeeds": 0,
         "accountedCount": 0,
         "variationsCount": 0,
         "noneCount": 0,
         "missingLetters": [],
         "droppedCount": 0,
-        "stagesCount": 4,
-        "title": "Properties of Triangles - Class 7B"
+        "stagesCount": 5,
+        "title": "Class 7B Mathematics — Properties of triangles"
       },
       "local": {
         "ok": true,
-        "durationMs": 7605,
+        "durationMs": 7144,
         "where": "ON_DEVICE",
         "model": "Gemini Nano (Chrome built-in)",
         "toldNeeds": 0,

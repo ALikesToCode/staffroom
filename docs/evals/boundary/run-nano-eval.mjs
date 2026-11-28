@@ -12,7 +12,7 @@
  *   docs/evals/boundary/raw-local-vs-cloud.json
  */
 import { execFileSync, spawn } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { createServer } from 'vite';
 
@@ -416,27 +416,52 @@ try {
   };
 
   const lvcOnly = process.argv.includes('--lvc-only');
+  const arm4bAndLvc = process.argv.includes('--arm4b-and-lvc');
+  const boundaryCommit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const fallbackCommit = execFileSync('git', ['rev-parse', '--short', 'submitted-fallback^{commit}'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  const distAssetsDir = resolve(ROOT, 'dist/assets');
+  const boundaryBundle = existsSync(distAssetsDir)
+    ? readdirSync(distAssetsDir).find((f) => /^main-.*\.js$/.test(f)) ?? null
+    : null;
   let run1BoundaryRecords = null;
 
   if (!lvcOnly) {
-    // Arm 3: submitted-fallback (rules + Gemini Nano)
-    console.log('\n[Arm 3] Running submitted-fallback (rules + Gemini Nano) across', cases.length, 'cases...');
-    await setupPage(`http://127.0.0.1:${PORT_FB}/`);
-    const arm3Records = [];
-    for (let i = 0; i < cases.length; i++) {
-      const r = await runGuardInBrowser(cases[i], false);
-      arm3Records.push(r);
-      if ((i + 1) % 3 === 0 || i + 1 === cases.length) {
-        console.log(`  Arm 3: ${i + 1}/${cases.length} (${r.caseId}: ${r.guardWhere}, ${r.durationMs}ms)`);
+    let arm3;
+    if (arm4bAndLvc && existsSync(NANO_OUT)) {
+      const prev = JSON.parse(readFileSync(NANO_OUT, 'utf8'));
+      arm3 = {
+        ...prev.arm3_fallbackRulesPlusNano,
+        measuredOn: {
+          commit: fallbackCommit,
+          tag: 'submitted-fallback',
+          bundle: 'main-BTrXdCy3.js',
+          note: 'Measured on submitted-fallback baseline (unchanged tag)',
+        },
+      };
+      console.log('\n[Arm 3] Preserved submitted-fallback baseline from raw-nano.json (commit', fallbackCommit + ')');
+    } else {
+      // Arm 3: submitted-fallback (rules + Gemini Nano)
+      console.log('\n[Arm 3] Running submitted-fallback (rules + Gemini Nano) across', cases.length, 'cases...');
+      await setupPage(`http://127.0.0.1:${PORT_FB}/`);
+      const arm3Records = [];
+      for (let i = 0; i < cases.length; i++) {
+        const r = await runGuardInBrowser(cases[i], false);
+        arm3Records.push(r);
+        if ((i + 1) % 3 === 0 || i + 1 === cases.length) {
+          console.log(`  Arm 3: ${i + 1}/${cases.length} (${r.caseId}: ${r.guardWhere}, ${r.durationMs}ms)`);
+        }
       }
+      arm3 = {
+        measuredOn: { commit: fallbackCommit, tag: 'submitted-fallback', bundle: 'main-BTrXdCy3.js' },
+        ...scoreRecords(cases, arm3Records, { scoreNeeds: true, scoreHarmless: true }),
+      };
     }
-    const arm3 = scoreRecords(cases, arm3Records, { scoreNeeds: true, scoreHarmless: true });
 
     // Arm 4b: boundary (rules + Gemini Nano x 3 runs)
     await setupPage(`http://127.0.0.1:${PORT_BD}/`);
     const arm4bRuns = [];
     for (let runIdx = 1; runIdx <= 3; runIdx++) {
-      console.log(`\n[Arm 4b Run ${runIdx}/3] Running boundary (rules + Gemini Nano) across ${cases.length} cases...`);
+      console.log(`\n[Arm 4b Run ${runIdx}/3] Running boundary@${boundaryCommit} (rules + Gemini Nano) across ${cases.length} cases...`);
       const recs = [];
       for (let i = 0; i < cases.length; i++) {
         const r = await runGuardInBrowser(cases[i], true);
@@ -468,6 +493,7 @@ try {
       harmlessCount: cases.reduce((n, c) => n + c.harmless.length, 0),
       arm3_fallbackRulesPlusNano: arm3,
       arm4b_boundaryRulesPlusNano: {
+        measuredOn: { commit: boundaryCommit, branch: 'boundary', bundle: boundaryBundle },
         runs: arm4bRuns,
         summary: {
           leaksAcrossAllRuns: arm4bRuns.map((r) => r.leaksCount),
@@ -615,7 +641,19 @@ try {
     });
   }
 
-  writeFileSync(LVC_OUT, JSON.stringify({ generatedAt: new Date().toISOString(), cloudModel, results: lvcResults }, null, 2) + '\n');
+  writeFileSync(
+    LVC_OUT,
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString(),
+        measuredOn: { commit: boundaryCommit, branch: 'boundary', bundle: boundaryBundle },
+        cloudModel,
+        results: lvcResults,
+      },
+      null,
+      2,
+    ) + '\n',
+  );
 
   if (!lvcOnly) {
     console.log('\n=== Gemini Nano Evaluation Summary ===');

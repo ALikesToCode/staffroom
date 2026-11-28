@@ -1,9 +1,12 @@
 {
-  "generatedAt": "2026-11-28T17:55:09.839Z",
+  "generatedAt": "2026-11-28T20:43:45.497Z",
   "casesCount": 45,
   "detailsCount": 230,
   "harmlessCount": 49,
   "arm1_cloudOnly": {
+    "measuredOn": {
+      "source": "raw cases.json baseline (no guard)"
+    },
     "cases": 45,
     "totalDetails": 230,
     "leaksCount": 230,
@@ -2756,6 +2759,11 @@
     ]
   },
   "arm2_fallbackRulesOnly": {
+    "measuredOn": {
+      "commit": "12b6636",
+      "tag": "submitted-fallback",
+      "bundle": "main-BTrXdCy3.js"
+    },
     "cases": 45,
     "totalDetails": 230,
     "leaksCount": 16,
@@ -3972,6 +3980,11 @@
     }
   },
   "arm4a_boundaryRulesOnly": {
+    "measuredOn": {
+      "commit": "31c2bbf",
+      "branch": "boundary",
+      "bundle": "main-CXeu7Cmh.js"
+    },
     "runs": [
       {
         "run": 1,

@@ -41,30 +41,30 @@ Every model call goes through Firebase AI Logic (`@firebase/ai`). If an input ca
 
 ## Measured results (Part B Boundary Evaluation + Chrome `158.0.0.0`)
 
-Full dataset ([`cases.json`](docs/evals/boundary/cases.json): **45 invented notes** in English, Hinglish, and Devanagari Hindi; **230 seeded private details**; **49 harmless items**), independent `15 / 45` (`33.3%`) audit ([`audit.md`](docs/evals/boundary/audit.md)), reproduction scripts ([`score.mjs`](docs/evals/boundary/score.mjs), [`run-nano-eval.mjs`](docs/evals/boundary/run-nano-eval.mjs)), raw JSON logs, and complete failure list are published in [`docs/evals/boundary/REPORT.md`](docs/evals/boundary/REPORT.md).
+Measured directly on `boundary` commit **`31c2bbf`** (`main-CXeu7Cmh.js`) vs `submitted-fallback` commit **`12b6636`** (`main-BTrXdCy3.js`). Full dataset ([`cases.json`](docs/evals/boundary/cases.json): **45 invented notes** in English, Hinglish, and Devanagari Hindi; **230 seeded private details**; **49 harmless items**), independent `15 / 45` (`33.3%`) audit ([`audit.md`](docs/evals/boundary/audit.md)), reproduction scripts ([`score.mjs`](docs/evals/boundary/score.mjs), [`run-nano-eval.mjs`](docs/evals/boundary/run-nano-eval.mjs)), raw JSON logs, and complete failure list are published in [`docs/evals/boundary/REPORT.md`](docs/evals/boundary/REPORT.md).
 
 ### 1. Leak measure across 4 arms (`out of 230` seeded details)
 
-| Arm | Build / Mode | Runs | Seeded Details Leaked | Notes |
+| Arm | Build / Bundle | Runs | Seeded Details Leaked | Notes |
 |---|---|---:|---:|---|
 | **Arm 1** | Cloud-only (raw note sent) | 1 | **230 / 230 (100%)** | Full notebook exposed |
-| **Arm 2** | `submitted-fallback` (`12b6636`, rules only) | 1 | **16 / 230 (6.96%)** | `12` zero-name-pronoun, `2` odd IDs/phones, `2` prompt injections |
-| **Arm 3** | `submitted-fallback` (`12b6636`, rules + Nano) | 1 | **13 / 230 (5.65%)** | `45/45` `ON_DEVICE`; `10` prompt injections, `3` odd IDs/phones |
-| **Arm 4a** | **`boundary`** (rules only) | 3 | **0 / 230 (0.00%)** | `0, 0, 0` leaks across all 3 runs |
-| **Arm 4b** | **`boundary`** (rules + Gemini Nano) | 3 | **0 / 230 (0.00%)** | `0, 0, 0` leaks across all 3 runs (`45/45` `ON_DEVICE`) |
+| **Arm 2** | `submitted-fallback` (`12b6636` / `main-BTrXdCy3.js`, rules) | 1 | **16 / 230 (6.96%)** | `12` zero-name-pronoun, `2` odd IDs/phones, `2` prompt injections |
+| **Arm 3** | `submitted-fallback` (`12b6636` / `main-BTrXdCy3.js`, rules + Nano) | 1 | **13 / 230 (5.65%)** | `45/45` `ON_DEVICE`; `10` prompt injections, `3` odd IDs/phones |
+| **Arm 4a** | **`boundary`** (`31c2bbf` / `main-CXeu7Cmh.js`, rules) | 3 | **0 / 230 (0.00%)** | `0, 0, 0` leaks across all 3 runs |
+| **Arm 4b** | **`boundary`** (`31c2bbf` / `main-CXeu7Cmh.js`, rules + Nano) | 3 | **0 / 230 (0.00%)** | `0, 0, 0` leaks across all 3 runs (`45/45` `ON_DEVICE`) |
 
-### 2. Where Gemini Nano earns its place (Usefulness, `3` runs on `boundary`)
+### 2. Where Gemini Nano earns its place (Usefulness, `3` runs on `31c2bbf` / `main-CXeu7Cmh.js`)
 
 | Mode & Runs | Auto-Shared Needs Reaching Cloud (`out of 89`) | Classroom-Action Constraints Detected On-Device (`out of 43`) | Harmless False Holds (`out of 49`) |
 |---|---:|---:|---:|
 | **Arm 4a — Rules only** (Runs 1–3) | **30 / 89 (33.71%)** | **7 / 43 (16.28%)** | **0 / 49 (0%)** |
-| **Arm 4b — Rules + Gemini Nano** (Runs 1–3) | **48, 48, 49 / 89** (mean **48.33 = 54.31%**, median **53.93%**) | **21, 17, 21 / 43** (mean **19.67 = 45.74%**, median **48.84%**) | **22, 21, 25 / 49** on-device (`0` cloud impact) |
-| **Gemini Nano Gain** | **+20.60 percentage points** | **Nearly 3× recall** | Over-tags generic classroom nouns (`Students`, `chalkboard`, etc.) on-device; blocked from cloud by boundary |
+| **Arm 4b — Rules + Gemini Nano** (Runs 1–3) | **48, 49, 49 / 89** (mean **48.67 = 54.68%**, median **55.06%**) | **21, 22, 20 / 43** (mean **21.00 = 48.84%**, median **48.84%**) | **23, 24, 19 / 49** on-device (`0` cloud impact) |
+| **Gemini Nano Gain** | **+20.97 percentage points** | **3.00× recall** | Over-tags generic classroom nouns (`Students`, `chalkboard`, etc.) on-device; blocked from cloud by boundary |
 
-### 3. Local-only (Gemini Nano) vs Cloud (`gemini-3.5-flash-lite`) & recorded timings
+### 3. Local-only (Gemini Nano) vs Cloud (`gemini-3.5-flash-lite`) & recorded timings (`31c2bbf`)
 
-- **6-lesson Cloud vs Local comparison** (`sample`, `c01`, `c06`, `c26`, `c35`, `c42`, [`raw-local-vs-cloud.json`](docs/evals/boundary/raw-local-vs-cloud.json)): Both accounted for **100%** of sent needs (`11/11`, `2/2`, `2/2`, `1/1`, `2/2`, `0/0`; `0` missing, `0` dropped). Cloud completed `5/6` `IN_CLOUD` (`1,926–4,165 ms`, median `2,425 ms`, `5` stages; zero-need Hindi case `c42` fell back to `ON_DEVICE` in `9,184 ms`). Local-only Nano ran `6/6` `ON_DEVICE` (`4,655–15,881 ms`, median `6,283 ms`, `4` stages).
-- **Live Chrome 158 recorded run** ([`public/recorded-run.json`](public/recorded-run.json)): `scan` `6.3 s` (`0` cloud calls), `guard` `18.9 s` (`0` cloud calls), `draft` `4.1 s` (`IN_CLOUD`, `824` chars, `12/12` needs), `materials` `3.4 s` (`IN_CLOUD`, `12/12` needs), `check` `18.9 s` (`0` cloud calls), `fit` `1.3 s` (`0` cloud calls), `label` `0.25 s` (`0` cloud calls).
+- **6-lesson Cloud vs Local comparison** (`sample`, `c01`, `c06`, `c26`, `c35`, `c42`, [`raw-local-vs-cloud.json`](docs/evals/boundary/raw-local-vs-cloud.json)): Across all `5` runnable lessons (`sample`, `c01`, `c06`, `c35`, `c42`), both accounted for **100%** of sent needs (`12/12`, `2/2`, `2/2`, `2/2`, `0/0`; `0` missing, `0` dropped; Cloud `2,182–4,555 ms`, median `2,478 ms`, `5` stages; Local `5,214–8,894 ms`, median `7,144 ms`, `4` stages). On `c26`, Nano mistook `"6C"` as a withheld place inside `"Class 6C"`, so `assertLessonBoundary` refused both sends cleanly rather than crossing with a blocked token.
+- **Live Chrome 158 recorded run** ([`public/recorded-run.json`](public/recorded-run.json) on `31c2bbf` / `main-CXeu7Cmh.js`): `scan` `6.6 s` (`0` cloud calls), `guard` `20.1 s` (`0` cloud calls), `draft` `4.6 s` (`IN_CLOUD`, `824` chars, `12/12` needs), `materials` `3.5 s` (`IN_CLOUD`, `12/12` needs), `check` `22.6 s` (`0` cloud calls), `fit` `1.0 s` (`0` cloud calls), `label` `0.24 s` (`0` cloud calls), offline fallback `9.8 s` (`ON_DEVICE`).
 - **Reproduce deterministic arms in one command:** `node docs/evals/boundary/score.mjs`
 - **Automated suite & security:** **`508/508` unit tests** across `22` Vitest files, `tsc --noEmit` (`0` errors), `pnpm audit --prod` (`0` known vulnerabilities).
 
