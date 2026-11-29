@@ -1,8 +1,15 @@
 import type { Gaps } from '../app/storage';
 import type { Violation } from '../core/gate';
 import { notSentLine } from '../core/needs';
-import type { Task, Where } from '../core/types';
+import { listedParts, sameForm } from '../core/rules';
+import type { Entity, Kind, Task, Where } from '../core/types';
+import { RESERVED } from '../core/vault';
 import { CloudText } from './parts';
+
+const LESSON_HELD_WHY = new Set([
+  'a name in the lesson lines, which are sent as written',
+  'a withheld private detail in the lesson lines',
+]);
 
 export interface ReviewCardProps {
   violations: Violation[];
@@ -21,6 +28,17 @@ export interface ReviewCardProps {
   needsCount?: number;
   withheldCount?: number;
   customNeeds?: readonly string[];
+  entities?: readonly Entity[];
+  classList?: readonly string[];
+  lockedKinds?: readonly Kind[];
+  onEditLesson?: () => void;
+  onToggleEntity?: (e: Entity) => void;
+  releaseAsk?: string | null;
+  onReleaseConfirm?: (id: string) => void;
+  onReleaseCancel?: () => void;
+  unconfirmAsk?: string | null;
+  onUnconfirmConstraint?: (id: string) => void;
+  onUnconfirmCancel?: () => void;
 }
 
 export function ReviewCard({
@@ -40,9 +58,49 @@ export function ReviewCard({
   needsCount = 0,
   withheldCount = 0,
   customNeeds,
+  entities = [],
+  classList = [],
+  lockedKinds = [],
+  onEditLesson,
+  onToggleEntity,
+  releaseAsk = null,
+  onReleaseConfirm,
+  onReleaseCancel,
+  unconfirmAsk = null,
+  onUnconfirmConstraint,
+  onUnconfirmCancel,
 }: ReviewCardProps) {
-  const customAckOnly = violations.length > 0 && violations.every((v) => v.what.startsWith('Need ') && v.why.includes('your own words'));
-  const hasCustomAck = violations.some((v) => v.what.startsWith('Need ') && v.why.includes('your own words'));
+  const classListSet = new Set(classList.flatMap((n) => [n, ...listedParts(n)]).map(sameForm));
+  const stopItems = violations.map((v) => {
+    const isCustomAck = v.what.startsWith('Need ') && v.why.includes('your own words');
+    let held: { entity: Entity; locked: boolean } | undefined;
+    if (isLesson && LESSON_HELD_WHY.has(v.why) && !classListSet.has(sameForm(v.what))) {
+      const needle = sameForm(v.what);
+      const matched = entities.filter(
+        (e) => e.withheld && e.category !== RESERVED && e.surfaces.some((s) => sameForm(s) === needle),
+      );
+      if (matched.length > 0) {
+        held = { entity: matched[0], locked: matched.some((e) => lockedKinds.includes(e.kind)) };
+      }
+    }
+    return { v, isCustomAck, held };
+  });
+
+  const customAckOnly = stopItems.length > 0 && stopItems.every((s) => s.isCustomAck);
+  const hasCustomAck = stopItems.some((s) => s.isCustomAck);
+  const heldOnly = stopItems.length > 0 && stopItems.every((s) => s.held !== undefined);
+  const hasHeld = stopItems.some((s) => s.held !== undefined);
+
+  const stopHeading = heldOnly
+    ? violations.length === 1
+      ? '1 word in your lesson lines is on your hidden list.'
+      : `${violations.length} words in your lesson lines are on your hidden list.`
+    : customAckOnly
+      ? `${violations.length} ${violations.length === 1 ? 'custom need' : 'custom needs'} must be ticked before sending`
+      : hasCustomAck || hasHeld
+        ? `${violations.length} ${violations.length === 1 ? 'item' : 'items'} must be checked before sending`
+        : `${violations.length} ${violations.length === 1 ? 'name or number' : 'names or numbers'} must be hidden first`;
+
   return (
     <article className="card outbox waiting">
       <div className="card-head">
@@ -55,18 +113,95 @@ export function ReviewCard({
             </>
           ) : (
             <>
-              <span>
-                {customAckOnly
-                  ? `${violations.length} ${violations.length === 1 ? 'custom need' : 'custom needs'} must be ticked before sending`
-                  : hasCustomAck
-                    ? `${violations.length} ${violations.length === 1 ? 'item' : 'items'} must be checked before sending`
-                    : `${violations.length} ${violations.length === 1 ? 'name or number' : 'names or numbers'} must be hidden first`}
-              </span>
+              <span>{stopHeading}</span>
               <code className="gate-tag">Exit gate: {violations.length} stopped</code>
             </>
           )}
         </span>
       </div>
+
+      {stopItems.length > 0 && (
+        <ul className="stops">
+          {stopItems.map(({ v, held }, i) =>
+            held ? (
+              <li key={i} className="stop-held">
+                {held.locked ? (
+                  <>
+                    <p>“{v.what}” is in your lesson lines and is also hidden as private. Your school keeps this kind hidden.</p>
+                    {!replay && onEditLesson && (
+                      <div className="stop-actions">
+                        <button type="button" className="secondary small" onClick={onEditLesson}>
+                          Change the lesson lines
+                        </button>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      “{v.what}” is in your lesson lines and is also hidden as private. Take it out of the lesson lines, or say it is not
+                      private.
+                    </p>
+                    {!replay && (onEditLesson || onToggleEntity) && (
+                      <div className="stop-actions">
+                        {onEditLesson && (
+                          <button type="button" className="secondary small" onClick={onEditLesson}>
+                            Change the lesson lines
+                          </button>
+                        )}
+                        {onToggleEntity && (
+                          <button type="button" className="secondary small" onClick={() => onToggleEntity(held.entity)}>
+                            It is not private
+                          </button>
+                        )}
+                      </div>
+                    )}
+                    {!replay && releaseAsk === held.entity.id && held.entity.withheld && (
+                      <div className="confirm release-ask" role="group" aria-label={`Release ${held.entity.surfaces[0]}`}>
+                        <p>
+                          Your school&apos;s policy is not in force: the app is using its built-in defaults, so it cannot tell whether your
+                          school allows this to be sent. Release “
+                          {held.entity.surfaces[0].length > 60
+                            ? `${held.entity.surfaces[0].slice(0, 60)}…`
+                            : held.entity.surfaces[0]}
+                          ” anyway?
+                        </p>
+                        <div className="actions">
+                          <button type="button" className="secondary small" onClick={() => onReleaseConfirm?.(held.entity.id)}>
+                            Release it
+                          </button>
+                          <button type="button" className="link" onClick={() => onReleaseCancel?.()}>
+                            Keep it withheld
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                    {!replay && unconfirmAsk === held.entity.id && held.entity.withheld && (
+                      <div className="confirm release-ask" role="group" aria-label={`Release ${held.entity.surfaces[0]}`}>
+                        <p>
+                          You confirmed a constraint in these words, so they stay withheld. Unconfirm it first; then you can release them.
+                        </p>
+                        <div className="actions">
+                          <button type="button" className="secondary small" onClick={() => onUnconfirmConstraint?.(held.entity.id)}>
+                            Unconfirm the constraint
+                          </button>
+                          <button type="button" className="link" onClick={() => onUnconfirmCancel?.()}>
+                            Keep it withheld
+                          </button>
+                        </div>
+                      </div>
+                    )}
+                  </>
+                )}
+              </li>
+            ) : (
+              <li key={i}>
+                <b>{v.what}</b> {v.why}
+              </li>
+            ),
+          )}
+        </ul>
+      )}
 
       {/* Plain-words summary right above the exact outgoing text, so a teacher sees what goes and what stays at a glance. */}
       <div className="send-summary" aria-label="What leaves and what stays">
@@ -131,15 +266,6 @@ export function ReviewCard({
         />
       </div>
       {!replay && notSentCount > 0 && <p className="hint">{notSentLine(notSentCount)}</p>}
-      {violations.length > 0 && (
-        <ul className="stops">
-          {violations.map((v, i) => (
-            <li key={i}>
-              <b>{v.what}</b> {v.why}
-            </li>
-          ))}
-        </ul>
-      )}
       {nothingWithheld && (
         <p className="hint">
           {partOfNote

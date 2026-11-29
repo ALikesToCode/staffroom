@@ -2646,6 +2646,23 @@ export function App() {
                     needsCount={replay ? (replay.needs?.length ?? 0) : (going.lessonNeeds?.length ?? 0)}
                     withheldCount={withheld.length}
                     customNeeds={!replay && isLesson ? lessonBoundary?.customLetters : undefined}
+                    entities={entities}
+                    classList={classList}
+                    lockedKinds={policy.lockedKinds}
+                    onEditLesson={startOver}
+                    onToggleEntity={toggle}
+                    releaseAsk={releaseAsk}
+                    onReleaseConfirm={(id) => {
+                      setReleaseAsk(null);
+                      flip(id);
+                    }}
+                    onReleaseCancel={() => setReleaseAsk(null)}
+                    unconfirmAsk={unconfirmAsk}
+                    onUnconfirmConstraint={(id) => {
+                      setUnconfirmAsk(null);
+                      setConstraints((list) => list.map((c) => (c.detailId === id ? { ...c, confirmed: false, share: false } : c)));
+                    }}
+                    onUnconfirmCancel={() => setUnconfirmAsk(null)}
                   />
                 </div>
               )}

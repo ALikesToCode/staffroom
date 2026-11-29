@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { isValidElement, type ReactElement, type ReactNode } from 'react';
+import { describe, expect, it, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { buildVault } from '../core/vault';
 import { CloudText, DeviceText, REPLAY_LESSON_STEPS, Stepper } from './parts';
 import { Caught, ConstraintsPanel } from './Constraints';
-import type { Constraint } from '../core/types';
+import type { Constraint, Entity } from '../core/types';
+import { lessonIssues, NO_LESSON } from '../core/lesson';
 import { App } from '../App';
 import { MaterialsCard, MATERIALS_NOTE_LOCAL, MaterialsPages } from './Materials';
 import { CopyPreview } from './PrintPreview';
@@ -667,5 +669,207 @@ describe('AppHeader and ReviewCard', () => {
     );
     expect(constraintsHtml).toContain('Send my own wording (not from the catalogue).');
     expect(constraintsHtml).toContain('Your own words');
+  });
+});
+
+function collectElements(node: ReactNode, out: ReactElement[] = []): ReactElement[] {
+  if (Array.isArray(node)) {
+    for (const child of node) collectElements(child, out);
+    return out;
+  }
+  if (!isValidElement(node)) return out;
+  out.push(node);
+  const props = node.props as { children?: ReactNode } | undefined;
+  if (props?.children !== undefined) collectElements(props.children, out);
+  return out;
+}
+
+function elementText(node: ReactNode): string {
+  if (node === null || node === undefined || typeof node === 'boolean') return '';
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(elementText).join('');
+  if (isValidElement(node)) return elementText((node.props as { children?: ReactNode }).children);
+  return '';
+}
+
+describe('ReviewCard held-word lesson stops', () => {
+  const baseProps = {
+    nothingWithheld: false,
+    partOfNote: true,
+    guardWhere: 'ON_DEVICE' as const,
+    guardGaps: { unread: [], dropped: 0, partial: 0 },
+    notePartsCount: 1,
+    replay: false,
+    taskLabel: "Tomorrow's lesson",
+    outgoing: 'Lesson\nClass: Class 6C\nSubject: Mathematics\nTopic: Perimeter\nLength: 40 minutes',
+    isLesson: true,
+    activeNeed: null,
+    onHoverNeed: () => {},
+    notSentCount: 4,
+    needsCount: 0,
+    withheldCount: 1,
+  };
+
+  it('shows plain sentence and both existing actions when an unlocked held word appears in lesson lines', () => {
+    const entities: Entity[] = [
+      { id: 'e-6c', kind: 'place', token: '[Place 1]', surfaces: ['6C'], source: 'on-device model', withheld: true },
+    ];
+    const lesson = { ...NO_LESSON, klass: 'Class 6C', subject: 'Mathematics', topic: 'Perimeter' };
+    const violations = lessonIssues(lesson, entities, []);
+    expect(violations).toEqual([{ what: '6C', why: 'a name in the lesson lines, which are sent as written' }]);
+
+    const onEditLesson = vi.fn();
+    const onToggleEntity = vi.fn();
+    const props = {
+      ...baseProps,
+      violations,
+      entities,
+      classList: [],
+      lockedKinds: ['contact' as const, 'id' as const],
+      onEditLesson,
+      onToggleEntity,
+    };
+
+    const html = renderToStaticMarkup(<ReviewCard {...props} />);
+    expect(html).toContain('1 word in your lesson lines is on your hidden list.');
+    expect(html).not.toContain('must be hidden first');
+    expect(html).toContain('“6C” is in your lesson lines and is also hidden as private. Take it out of the lesson lines, or say it is not private.');
+    expect(html).toContain('Change the lesson lines');
+    expect(html).toContain('It is not private');
+
+    const buttons = collectElements(ReviewCard(props)).filter((el) => el.type === 'button');
+    const editBtn = buttons.find((b) => elementText(b) === 'Change the lesson lines');
+    const releaseBtn = buttons.find((b) => elementText(b) === 'It is not private');
+    expect(editBtn).toBeDefined();
+    expect(releaseBtn).toBeDefined();
+    (editBtn!.props as { onClick: () => void }).onClick();
+    (releaseBtn!.props as { onClick: () => void }).onClick();
+    expect(onEditLesson).toHaveBeenCalledTimes(1);
+    expect(onToggleEntity).toHaveBeenCalledWith(entities[0]);
+
+    // Plural heading for multiple held words in lesson lines.
+    const twoEntities: Entity[] = [
+      ...entities,
+      { id: 'e-place', kind: 'place', token: '[Place 2]', surfaces: ['Rampur Kalan'], source: 'rule', withheld: true },
+    ];
+    const twoHtml = renderToStaticMarkup(
+      <ReviewCard
+        {...props}
+        entities={twoEntities}
+        violations={lessonIssues({ ...lesson, topic: 'Rampur Kalan' }, twoEntities, [])}
+      />,
+    );
+    expect(twoHtml).toContain('2 words in your lesson lines are on your hidden list.');
+
+    // Inline built-in-defaults confirmation appears directly beneath the item when releaseAsk matches.
+    const onReleaseConfirm = vi.fn();
+    const onReleaseCancel = vi.fn();
+    const releaseProps = {
+      ...props,
+      releaseAsk: 'e-6c',
+      onReleaseConfirm,
+      onReleaseCancel,
+    };
+    const releaseHtml = renderToStaticMarkup(<ReviewCard {...releaseProps} />);
+    expect(releaseHtml).toContain('Your school&#x27;s policy is not in force');
+    expect(releaseHtml).toContain('Release it');
+    expect(releaseHtml).toContain('Keep it withheld');
+    const releaseButtons = collectElements(ReviewCard(releaseProps)).filter((el) => el.type === 'button');
+    (releaseButtons.find((b) => elementText(b) === 'Release it')!.props as { onClick: () => void }).onClick();
+    (releaseButtons.find((b) => elementText(b) === 'Keep it withheld')!.props as { onClick: () => void }).onClick();
+    expect(onReleaseConfirm).toHaveBeenCalledWith('e-6c');
+    expect(onReleaseCancel).toHaveBeenCalledTimes(1);
+
+    // Inline confirmed-constraint prompt appears directly beneath the item when unconfirmAsk matches.
+    const onUnconfirmConstraint = vi.fn();
+    const onUnconfirmCancel = vi.fn();
+    const unconfirmProps = {
+      ...props,
+      unconfirmAsk: 'e-6c',
+      onUnconfirmConstraint,
+      onUnconfirmCancel,
+    };
+    const unconfirmHtml = renderToStaticMarkup(<ReviewCard {...unconfirmProps} />);
+    expect(unconfirmHtml).toContain('You confirmed a constraint in these words, so they stay withheld. Unconfirm it first; then you can release them.');
+    expect(unconfirmHtml).toContain('Unconfirm the constraint');
+    const unconfirmButtons = collectElements(ReviewCard(unconfirmProps)).filter((el) => el.type === 'button');
+    (unconfirmButtons.find((b) => elementText(b) === 'Unconfirm the constraint')!.props as { onClick: () => void }).onClick();
+    (unconfirmButtons.find((b) => elementText(b) === 'Keep it withheld')!.props as { onClick: () => void }).onClick();
+    expect(onUnconfirmConstraint).toHaveBeenCalledWith('e-6c');
+    expect(onUnconfirmCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('hides "It is not private" and shows school lock explanation when the held item kind is locked by policy', () => {
+    const lockedEntities: Entity[] = [
+      { id: 'e-id', kind: 'id', token: '[ID 1]', surfaces: ['6C-2026'], source: 'on-device model', withheld: true },
+    ];
+    const lesson = { ...NO_LESSON, klass: 'Class 6C-2026', subject: 'Mathematics', topic: 'Perimeter' };
+    const violations = lessonIssues(lesson, lockedEntities, []);
+    const onEditLesson = vi.fn();
+    const props = {
+      ...baseProps,
+      violations,
+      entities: lockedEntities,
+      classList: [],
+      lockedKinds: ['contact' as const, 'id' as const],
+      onEditLesson,
+      onToggleEntity: vi.fn(),
+    };
+
+    const html = renderToStaticMarkup(<ReviewCard {...props} />);
+    expect(html).toContain('1 word in your lesson lines is on your hidden list.');
+    expect(html).toContain('“6C-2026” is in your lesson lines and is also hidden as private. Your school keeps this kind hidden.');
+    expect(html).toContain('Change the lesson lines');
+    expect(html).not.toContain('It is not private');
+    expect(html).not.toContain('or say it is not private');
+
+    const buttons = collectElements(ReviewCard(props)).filter((el) => el.type === 'button');
+    expect(buttons.map(elementText)).toEqual(['Change the lesson lines']);
+    (buttons[0].props as { onClick: () => void }).onClick();
+    expect(onEditLesson).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps existing heading and plain list rows for other stops and uses mixed heading when combined', () => {
+    const entities: Entity[] = [
+      { id: 'e-meenal', kind: 'student', token: '[Student 1]', surfaces: ['Meenal'], source: 'class list', withheld: true },
+      { id: 'e-6c', kind: 'place', token: '[Place 1]', surfaces: ['6C'], source: 'on-device model', withheld: true },
+    ];
+    const classList = ['Meenal Joshi'];
+
+    // Phone number in lesson lines (not held in vault)
+    const phoneViolations = lessonIssues({ ...NO_LESSON, subject: 'English', topic: 'Ring 98765 43210' }, [], classList);
+    const phoneHtml = renderToStaticMarkup(<ReviewCard {...baseProps} violations={phoneViolations} entities={[]} classList={classList} />);
+    expect(phoneHtml).toContain('1 name or number must be hidden first');
+    expect(phoneHtml).toContain('<b>98765 43210</b> a contact detail or an identity number in the lesson lines');
+    expect(phoneHtml).not.toContain('on your hidden list');
+    expect(phoneHtml).not.toContain('Change the lesson lines');
+    expect(phoneHtml).not.toContain('It is not private');
+
+    // Student name listed on the class list (cannot be cleared by toggling an entity)
+    const classStudentViolations = lessonIssues({ ...NO_LESSON, subject: 'English', topic: 'A letter to Meenal' }, entities, classList);
+    const classStudentHtml = renderToStaticMarkup(
+      <ReviewCard {...baseProps} violations={classStudentViolations} entities={entities} classList={classList} />,
+    );
+    expect(classStudentHtml).toContain('1 name or number must be hidden first');
+    expect(classStudentHtml).not.toContain('It is not private');
+
+    // Stand-in in lesson lines
+    const tokenViolations = lessonIssues({ ...NO_LESSON, subject: 'English', topic: 'For [Student 2]' }, [], []);
+    const tokenHtml = renderToStaticMarkup(<ReviewCard {...baseProps} violations={tokenViolations} />);
+    expect(tokenHtml).toContain('1 name or number must be hidden first');
+    expect(tokenHtml).toContain('<b>[Student 2]</b>');
+
+    // Mixed: one held word + one phone number in lesson lines
+    const mixedViolations = lessonIssues(
+      { ...NO_LESSON, klass: 'Class 6C', subject: 'Maths', topic: 'Ring 98765 43210' },
+      entities,
+      classList,
+    );
+    const mixedHtml = renderToStaticMarkup(
+      <ReviewCard {...baseProps} violations={mixedViolations} entities={entities} classList={classList} onEditLesson={() => {}} onToggleEntity={() => {}} />,
+    );
+    expect(mixedHtml).toContain('2 items must be checked before sending');
+    expect(mixedHtml).toContain('“6C” is in your lesson lines and is also hidden as private.');
+    expect(mixedHtml).toContain('<b>98765 43210</b> a contact detail or an identity number in the lesson lines');
   });
 });
