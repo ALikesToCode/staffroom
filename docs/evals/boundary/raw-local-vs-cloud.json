@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-11-28T20:42:37.074Z",
+  "measuredOn": {
+    "commit": "31c2bbf",
+    "branch": "boundary",
+    "bundle": "main-CXeu7Cmh.js"
+  },
+  "cloudModel": "gemini-3.5-flash-lite",
+  "results": [
+    {
+      "id": "sample",
+      "toldNeeds": 12,
+      "cloud": {
+        "ok": true,
+        "durationMs": 4555,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
+        "toldNeeds": 12,
+        "accountedCount": 12,
+        "variationsCount": 12,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 5,
+        "title": "Class 6 English — Describing a Place"
+      },
+      "local": {
+        "ok": true,
+        "durationMs": 8894,
+        "where": "ON_DEVICE",
+        "model": "Gemini Nano (Chrome built-in)",
+        "toldNeeds": 12,
+        "accountedCount": 12,
+        "variationsCount": 12,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 4,
+        "title": "Class 6 English Lesson Plan: Describing a Place"
+      }
+    },
+    {
+      "id": "c01",
+      "toldNeeds": 2,
+      "cloud": {
+        "ok": true,
+        "durationMs": 2478,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 0,
+        "noneCount": 2,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 5,
+        "title": "Class 5B Science — Parts of a plant"
+      },
+      "local": {
+        "ok": true,
+        "durationMs": 7192,
+        "where": "ON_DEVICE",
+        "model": "Gemini Nano (Chrome built-in)",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 2,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 4,
+        "title": "Parts of a Plant (Class 5B)"
+      }
+    },
+    {
+      "id": "c06",
+      "toldNeeds": 2,
+      "cloud": {
+        "ok": true,
+        "durationMs": 2478,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 2,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 5,
+        "title": "Class 8 History — Harappan town planning"
+      },
+      "local": {
+        "ok": true,
+        "durationMs": 5214,
+        "where": "ON_DEVICE",
+        "model": "Gemini Nano (Chrome built-in)",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 3,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 4,
+        "title": "Harappan Town Planning - Class 8A"
+      }
+    },
+    {
+      "id": "c26",
+      "toldNeeds": 1,
+      "cloud": {
+        "ok": false,
+        "durationMs": 20,
+        "error": "Boundary refused lesson send: Lesson field blocked (6C): a name in the lesson lines, which are sent as written Exit gate blocked (6C): a withheld place is still in the text"
+      },
+      "local": {
+        "ok": false,
+        "durationMs": 0,
+        "error": "Boundary refused lesson send: Lesson field blocked (6C): a name in the lesson lines, which are sent as written Exit gate blocked (6C): a withheld place is still in the text"
+      }
+    },
+    {
+      "id": "c35",
+      "toldNeeds": 2,
+      "cloud": {
+        "ok": true,
+        "durationMs": 2475,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 0,
+        "noneCount": 2,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 5,
+        "title": "Class 5B Environmental Studies — Water conservation"
+      },
+      "local": {
+        "ok": true,
+        "durationMs": 6930,
+        "where": "ON_DEVICE",
+        "model": "Gemini Nano (Chrome built-in)",
+        "toldNeeds": 2,
+        "accountedCount": 2,
+        "variationsCount": 4,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 4,
+        "title": "Water Conservation Lesson Plan"
+      }
+    },
+    {
+      "id": "c42",
+      "toldNeeds": 0,
+      "cloud": {
+        "ok": true,
+        "durationMs": 2182,
+        "where": "IN_CLOUD",
+        "model": "gemini-3.5-flash-lite",
+        "toldNeeds": 0,
+        "accountedCount": 0,
+        "variationsCount": 0,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 5,
+        "title": "Class 7B Mathematics — Properties of triangles"
+      },
+      "local": {
+        "ok": true,
+        "durationMs": 7144,
+        "where": "ON_DEVICE",
+        "model": "Gemini Nano (Chrome built-in)",
+        "toldNeeds": 0,
+        "accountedCount": 0,
+        "variationsCount": 0,
+        "noneCount": 0,
+        "missingLetters": [],
+        "droppedCount": 0,
+        "stagesCount": 4,
+        "title": "Properties of Triangles - Class 7B"
+      }
+    }
+  ]
+}

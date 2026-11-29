@@ -1000,6 +1000,33 @@ mark.released {
   color: var(--seal);
 }
 
+.stops li + li {
+  margin-top: 8px;
+}
+
+.stops .stop-held {
+  list-style: none;
+  margin-left: -18px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--seal-soft);
+}
+
+.stop-held > p {
+  margin: 0;
+}
+
+.stop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.stop-held .confirm {
+  margin-top: 8px;
+}
+
 .read-it {
   display: flex;
   align-items: flex-start;
@@ -4138,4 +4165,21 @@ li.child-hit.is-traced,
   border-radius: 999px;
   overflow: hidden;
   accent-color: var(--ink);
+}
+
+.boundary-say {
+  font-size: 0.96rem;
+  color: var(--slate-ink);
+}
+
+.custom-tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font: 600 0.78rem/1.4 var(--sans);
+  background: var(--amber-soft);
+  color: var(--amber);
+  border: 1px solid var(--amber);
+  vertical-align: middle;
 }

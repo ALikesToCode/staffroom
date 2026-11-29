@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-11-28T13:00:44.291Z",
+  "recordedAt": "2026-11-28T20:10:50.303Z",
   "chrome": "Chrome 158.0.0.0",
   "where": {
     "scan": "ON_DEVICE",
@@ -259,42 +259,29 @@
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
-        "he is staying with his grandmother"
+        "family does not have a smartphone or an internet connection"
       ],
       "source": "on-device model",
       "withheld": true,
-      "category": "family",
-      "at": 818,
-      "about": "student-3"
+      "category": "money",
+      "at": 967,
+      "about": "student-4"
     },
     {
       "id": "private-10",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
-        "Her family does not have a smartphone or an internet connection"
-      ],
-      "source": "on-device model",
-      "withheld": true,
-      "category": "money",
-      "at": 963,
-      "about": "student-4"
-    },
-    {
-      "id": "private-11",
-      "kind": "private",
-      "token": "[withheld]",
-      "surfaces": [
-        "her mother cooks in two homes until evening"
+        "mother cooks in two homes until evening"
       ],
       "source": "on-device model",
       "withheld": true,
       "category": "family",
-      "at": 1128,
+      "at": 1132,
       "about": "student-4"
     },
     {
-      "id": "private-12",
+      "id": "private-11",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -310,7 +297,7 @@
       "about": "student-1"
     },
     {
-      "id": "private-13",
+      "id": "private-12",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -326,7 +313,7 @@
       "about": "student-1"
     },
     {
-      "id": "private-14",
+      "id": "private-13",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -342,23 +329,23 @@
       "about": "student-2"
     },
     {
-      "id": "private-15",
+      "id": "private-14",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
-        "walks six kilometres home to Rampur Kalan"
+        "meets after the last bell"
       ],
       "source": "teacher",
       "withheld": true,
       "span": {
-        "start": 620,
-        "end": 661
+        "start": 488,
+        "end": 513
       },
-      "at": 620,
+      "at": 488,
       "about": "student-2"
     },
     {
-      "id": "private-16",
+      "id": "private-15",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -374,7 +361,7 @@
       "about": "student-2"
     },
     {
-      "id": "private-17",
+      "id": "private-16",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -389,7 +376,7 @@
       "at": 748
     },
     {
-      "id": "private-18",
+      "id": "private-17",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -405,7 +392,7 @@
       "about": "student-5"
     },
     {
-      "id": "private-19",
+      "id": "private-18",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -421,7 +408,7 @@
       "about": "student-4"
     },
     {
-      "id": "private-20",
+      "id": "private-19",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
@@ -437,35 +424,19 @@
       "about": "student-4"
     },
     {
-      "id": "private-21",
+      "id": "private-20",
       "kind": "private",
       "token": "[withheld]",
       "surfaces": [
-        "Every Tuesday she goes with her grandmother to the town clinic and has to miss school that day,"
+        "Every Tuesday she goes with her grandmother to the town clinic and has to miss school that day"
       ],
       "source": "teacher",
       "withheld": true,
       "span": {
         "start": 1028,
-        "end": 1123
+        "end": 1122
       },
       "at": 1028,
-      "about": "student-4"
-    },
-    {
-      "id": "private-22",
-      "kind": "private",
-      "token": "[withheld]",
-      "surfaces": [
-        "her mother cooks in two homes until evening."
-      ],
-      "source": "teacher",
-      "withheld": true,
-      "span": {
-        "start": 1128,
-        "end": 1172
-      },
-      "at": 1128,
       "about": "student-4"
     }
   ],
@@ -481,7 +452,7 @@
       "need": "has missed recent lessons",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-12",
+      "detailId": "private-11",
       "share": true
     },
     {
@@ -520,7 +491,7 @@
       "need": "has not handed in recent homework",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-13",
+      "detailId": "private-12",
       "share": true
     },
     {
@@ -534,6 +505,18 @@
       "need": "finds written tests hard; can answer aloud",
       "source": "rule",
       "confirmed": true,
+      "detailId": "private-13",
+      "share": true
+    },
+    {
+      "id": "model-488-time-after",
+      "kind": "time-after",
+      "text": "meets after the last bell",
+      "at": 488,
+      "source": "on-device model",
+      "confirmed": true,
+      "about": "student-2",
+      "aboutName": "Meenal Joshi",
       "detailId": "private-14",
       "share": true
     },
@@ -556,18 +539,6 @@
       "detailId": "private-2"
     },
     {
-      "id": "model-620-days-away",
-      "kind": "days-away",
-      "text": "walks six kilometres home to Rampur Kalan",
-      "at": 620,
-      "days": [],
-      "source": "on-device model",
-      "confirmed": true,
-      "about": "student-2",
-      "aboutName": "Meenal Joshi",
-      "detailId": "private-15"
-    },
-    {
       "id": "rule-666-time-after",
       "kind": "time-after",
       "text": "has to leave school at the last bell to reach home before dark",
@@ -576,7 +547,8 @@
       "confirmed": true,
       "about": "student-2",
       "aboutName": "Meenal Joshi",
-      "detailId": "private-16",
+      "alsoModel": true,
+      "detailId": "private-15",
       "share": true
     },
     {
@@ -590,7 +562,7 @@
       "need": "works better apart from one classmate",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-17",
+      "detailId": "private-16",
       "share": true
     },
     {
@@ -604,7 +576,7 @@
       "need": "works better apart from one classmate",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-17",
+      "detailId": "private-16",
       "share": true
     },
     {
@@ -632,7 +604,8 @@
       "need": "finishes early and needs more to do",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-18",
+      "alsoModel": true,
+      "detailId": "private-17",
       "share": true
     },
     {
@@ -646,7 +619,7 @@
       "need": "reads above the level of the class",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-19",
+      "detailId": "private-18",
       "share": true
     },
     {
@@ -660,7 +633,7 @@
       "need": "needs time before speaking in front of the class",
       "source": "rule",
       "confirmed": true,
-      "detailId": "private-20",
+      "detailId": "private-19",
       "share": true
     },
     {
@@ -672,13 +645,13 @@
       "confirmed": true,
       "about": "student-4",
       "aboutName": "Tanvi Rao",
-      "detailId": "private-10",
+      "detailId": "private-9",
       "share": true
     },
     {
       "id": "model-1028-days-away",
       "kind": "days-away",
-      "text": "Every Tuesday she goes with her grandmother to the town clinic and has to miss school that day,",
+      "text": "Every Tuesday she goes with her grandmother to the town clinic and has to miss school that day",
       "at": 1028,
       "days": [
         "Tuesday"
@@ -687,22 +660,11 @@
       "confirmed": true,
       "about": "student-4",
       "aboutName": "Tanvi Rao",
-      "detailId": "private-21",
+      "detailId": "private-20",
       "share": true
-    },
-    {
-      "id": "model-1128-other",
-      "kind": "other",
-      "text": "her mother cooks in two homes until evening.",
-      "at": 1128,
-      "source": "on-device model",
-      "confirmed": true,
-      "about": "student-4",
-      "aboutName": "Tanvi Rao",
-      "detailId": "private-22"
     }
   ],
-  "outgoing": "Class 6B, week of 16 November. Notes for myself.\n\nNeeds in this class (no names and no reasons are given; a need may be one pupil's or several):\nNeed A: cannot stay after the last bell\nNeed B: no phone or internet at home\nNeed C: nothing that has to be bought or brought from home\nNeed D: cannot come before the first bell\nNeed E: away on Tuesdays\nNeed F: finds written tests hard; can answer aloud\nNeed G: finishes early and needs more to do\nNeed H: has missed recent lessons\nNeed I: works better apart from one classmate\nNeed M: has not handed in recent homework\nNeed N: needs time before speaking in front of the class\nNeed O: reads above the level of the class\nUnder \"For each need\", give an entry for every one of these letters: A, B, C, D, E, F, G, H, I, M, N, O.\n\nLesson\nClass: Class 6\nSubject: English\nTopic: Writing a short description of a place\nLength: 40 minutes",
+  "outgoing": "Needs in this class (no names and no reasons are given; a need may be one pupil's or several):\nNeed A: cannot stay after the last bell\nNeed B: no phone or internet at home\nNeed C: nothing that has to be bought or brought from home\nNeed D: cannot come before the first bell\nNeed E: away on Tuesdays\nNeed F: finds written tests hard; can answer aloud\nNeed G: finishes early and needs more to do\nNeed H: has missed recent lessons\nNeed I: works better apart from one classmate\nNeed M: has not handed in recent homework\nNeed N: needs time before speaking in front of the class\nNeed O: reads above the level of the class\nUnder \"For each need\", give an entry for every one of these letters: A, B, C, D, E, F, G, H, I, M, N, O.\n\nLesson\nClass: Class 6\nSubject: English\nTopic: Writing a short description of a place\nLength: 40 minutes",
   "policy": {
     "cloudModel": "gemini-3.5-flash-lite",
     "lockedKinds": [
@@ -717,56 +679,56 @@
     "items": [
       {
         "heading": "Starter (5 minutes)",
-        "text": "Say to the class: Close your eyes and think of your favorite room at home or a quiet park you know well. Write on the chalkboard the heading: Places We Know. Ask the pupils to open their notebooks and write down three words that describe the sights, sounds, or smells of that place using only their pens."
+        "text": "Write the title My Favourite Place on the chalkboard. Ask the class, What place in your town or village do you like the most, and what can you see there? Call on pupils to share their answers aloud. Instruct all pupils to write the heading in their notebooks using their pens."
       },
       {
         "heading": "Teach (10 minutes)",
-        "text": "Say to the class: A good description helps the reader see, hear, and feel the place through simple details. Write the following model paragraph on the chalkboard: My small classroom has bright yellow walls and a large wooden desk at the front. Through the open window, I can hear the cheerful chirping of birds in the tall neem tree. When the afternoon breeze blows inside, it carries the earthy scent of damp soil after rain. Ask the pupils to copy this model into their notebooks using their pens."
+        "text": "Write on the chalkboard the model paragraph: My favourite place is the old banyan tree near the village well. Tall green branches give cool shade when the afternoon sun is hot. Little sparrows build nests in the leaves and sing sweet songs all day. Write and explain that a good description tells the reader what we see and feel. Read the paragraph aloud twice and have the class repeat each sentence after you."
       },
       {
         "heading": "Practise (15 minutes)",
-        "text": "Say to the class: Now write your own short description of a place you like using the model on the chalkboard as a guide. Write on the chalkboard: Include three sentences about what you see, hear, and smell. Ask the pupils to open their notebooks and write their descriptions independently using their pens."
+        "text": "Write on the chalkboard the task: Write four sentences describing your own favourite place using your notebook and pen. Walk around the classroom to observe pupils as they write their descriptions. Help pupils who are stuck by asking them what colours and sounds they notice in their chosen place."
       },
       {
         "heading": "Check (10 minutes)",
-        "text": "Say to the class: Exchange notebooks with your partner and read their description quietly. Write on the chalkboard: Check if your partner included one detail for sight, one for sound, and one for smell. Ask the pupils to return the notebooks and tell their partners one thing they liked about the written description."
+        "text": "Ask the class, Who wants to read out one sentence from their description? Call on several pupils to read their sentences aloud to the whole room. Write one correct sentence on the chalkboard and point out how it uses descriptive words."
       },
       {
         "heading": "Homework",
-        "text": "Say to the class: For homework, you will write one final paragraph describing your kitchen or the path you take walking to school. Write on the chalkboard: Homework: Write four descriptive sentences in your notebook about your kitchen or your walk to school. Ask the pupils to copy this task into their notebooks using their pens."
+        "text": "Write on the chalkboard the homework task: Copy your corrected four-sentence description neatly into your notebook. Bring your notebook to school tomorrow for the first bell. Remember to check your spelling before you close your book."
       }
     ]
   },
   "checks": [
     {
       "verdict": "fits",
-      "reason": "Checked 3 steps against these details. No conflict found.",
+      "reason": "Checked 4 steps against these details. No conflict found.",
       "by": "none",
-      "rules": 17
+      "rules": 16
     },
     {
       "verdict": "fits",
       "reason": "Checked 5 steps against these details. No conflict found.",
       "by": "none",
-      "rules": 17
+      "rules": 16
     },
     {
       "verdict": "fits",
       "reason": "Checked 3 steps against these details. No conflict found.",
       "by": "none",
-      "rules": 17
+      "rules": 16
     },
     {
       "verdict": "fits",
       "reason": "Checked 3 steps against these details. No conflict found.",
       "by": "none",
-      "rules": 17
+      "rules": 16
     },
     {
       "verdict": "fits",
       "reason": "Checked 3 steps against these details. No conflict found.",
       "by": "none",
-      "rules": 17
+      "rules": 16
     }
   ],
   "draftModel": "gemini-3.5-flash-lite",
@@ -781,81 +743,74 @@
     {
       "step": "scan",
       "where": "ON_DEVICE",
-      "durationMs": 6281,
+      "durationMs": 6646,
       "modelRequests": 0,
       "otherRequests": 0
     },
     {
       "step": "guard",
       "where": "ON_DEVICE",
-      "durationMs": 19419,
+      "durationMs": 20083,
       "modelRequests": 0,
       "otherRequests": 0
     },
     {
       "step": "draft",
       "where": "IN_CLOUD",
-      "durationMs": 3998,
+      "durationMs": 4568,
       "modelRequests": 1,
       "otherRequests": 0
     },
     {
       "step": "check",
       "where": "ON_DEVICE",
-      "durationMs": 19874,
+      "durationMs": 22622,
       "modelRequests": 0,
       "otherRequests": 0
     },
     {
       "step": "label",
       "where": "ON_DEVICE",
-      "durationMs": 205,
+      "durationMs": 244,
       "modelRequests": 0,
       "otherRequests": 0
     },
     {
       "step": "fit",
       "where": "ON_DEVICE",
-      "durationMs": 2183,
+      "durationMs": 970,
       "modelRequests": 0,
       "otherRequests": 0
     },
     {
       "step": "materials",
       "where": "IN_CLOUD",
-      "durationMs": 4194,
+      "durationMs": 3546,
       "modelRequests": 1,
       "otherRequests": 0
     }
   ],
   "adjustments": [
     {
-      "itemIndex": 0,
-      "stage": "Starter",
+      "itemIndex": 1,
+      "stage": "Teach",
       "childId": "student-1",
-      "text": "Say to the pupil: Read this short recap from our last lesson on descriptive words from the chalkboard before you begin your writing today.",
+      "text": "Listen to this short recap written on the chalkboard: Last time we learned how to use adjectives for colour and size in our sentences.",
       "source": "cloud, for a need you approved",
       "need": "H"
+    },
+    {
+      "itemIndex": 1,
+      "stage": "Teach",
+      "childId": "student-1",
+      "text": "I will pair Aarav with a classmate to discuss the model paragraph to reinforce understanding.",
+      "source": "on-device model"
     },
     {
       "itemIndex": 2,
       "stage": "Practise",
       "childId": "student-1",
-      "text": "During practice, I will gently remind Aarav to focus on using descriptive details to illustrate his chosen place, considering his increased responsibility at home.",
-      "source": "on-device model"
-    },
-    {
-      "itemIndex": 3,
-      "stage": "Check",
-      "childId": "student-1",
-      "text": "While Aarav exchanges notebooks, I will discreetly observe his partner's feedback to see if they notice any descriptive details Aarav might have overlooked.",
-      "source": "on-device model"
-    },
-    {
-      "itemIndex": 4,
-      "stage": "Homework",
-      "childId": "student-1",
-      "text": "Say to the pupil: Show me your completed homework paragraph in your notebook at the start of the next lesson.",
+      "text": "Hand in your finished description notebook to me right here at the end of the lesson.",
       "source": "cloud, for a need you approved",
       "need": "M"
     },
@@ -863,15 +818,15 @@
       "itemIndex": 2,
       "stage": "Practise",
       "childId": "student-2",
-      "text": "Say to the pupil: Tell me your description aloud first, and then I will help you write down your sentences in your notebook.",
+      "text": "Tell your description aloud to me while I stand at your desk, then write down the sentences you spoke.",
       "source": "cloud, for a need you approved",
       "need": "F"
     },
     {
-      "itemIndex": 3,
-      "stage": "Check",
+      "itemIndex": 2,
+      "stage": "Practise",
       "childId": "student-3",
-      "text": "Put Kabir and Ishaan in different groups.",
+      "text": "Seat Kabir and Ishaan apart.",
       "source": "rule starter",
       "pair": true
     },
@@ -879,15 +834,15 @@
       "itemIndex": 2,
       "stage": "Practise",
       "childId": "student-5",
-      "text": "Say to the pupil: Write a second short paragraph describing a busy marketplace after you finish the first one in your notebook.",
+      "text": "Write two extra sentences describing the smells and sounds of your favourite place.",
       "source": "cloud, for a need you approved",
       "need": "G"
     },
     {
-      "itemIndex": 3,
-      "stage": "Check",
+      "itemIndex": 2,
+      "stage": "Practise",
       "childId": "student-5",
-      "text": "Put Kabir and Ishaan in different groups.",
+      "text": "Seat Kabir and Ishaan apart.",
       "source": "rule starter",
       "pair": true
     },
@@ -895,7 +850,7 @@
       "itemIndex": 2,
       "stage": "Practise",
       "childId": "student-4",
-      "text": "Say to the pupil: Write a longer descriptive passage of six sentences using rich vocabulary and figurative language in your notebook.",
+      "text": "Write a paragraph of six sentences describing your favourite place, including details about the weather and the time of day.",
       "source": "cloud, for a need you approved",
       "need": "O"
     },
@@ -903,7 +858,7 @@
       "itemIndex": 3,
       "stage": "Check",
       "childId": "student-4",
-      "text": "Say to the pupil: You may share your written description quietly with me at my desk instead of speaking in front of the whole class.",
+      "text": "Write your sentence on your slate or notebook first and show it to me before you speak it aloud.",
       "source": "cloud, for a need you approved",
       "need": "N"
     },
@@ -911,7 +866,7 @@
       "itemIndex": 4,
       "stage": "Homework",
       "childId": "student-4",
-      "text": "Write the short take-home summary lines on the chalkboard: Summary: We learned to write a four-sentence description of a place using sights, sounds, and smells.",
+      "text": "Copy these three summary lines into your notebook before you leave: A description tells what we see and feel. Use your pen to write four sentences about a place. Check your spelling before tomorrow.",
       "source": "cloud, for a need you approved",
       "need": "E"
     }
@@ -1021,167 +976,153 @@
   },
   "variations": [
     {
-      "itemIndex": 0,
+      "itemIndex": 1,
       "need": "H",
-      "text": "Say to the pupil: Read this short recap from our last lesson on descriptive words from the chalkboard before you begin your writing today."
+      "text": "Listen to this short recap written on the chalkboard: Last time we learned how to use adjectives for colour and size in our sentences."
     },
     {
       "itemIndex": 2,
       "need": "F",
-      "text": "Say to the pupil: Tell me your description aloud first, and then I will help you write down your sentences in your notebook."
+      "text": "Tell your description aloud to me while I stand at your desk, then write down the sentences you spoke."
     },
     {
       "itemIndex": 2,
       "need": "G",
-      "text": "Say to the pupil: Write a second short paragraph describing a busy marketplace after you finish the first one in your notebook."
+      "text": "Write two extra sentences describing the smells and sounds of your favourite place."
     },
     {
       "itemIndex": 2,
       "need": "I",
-      "text": "Say to the pupil: Sit at this separate desk by yourself to write your description quietly in your notebook."
+      "text": "Sit at the front desk alone away from your usual seat while you write your description."
+    },
+    {
+      "itemIndex": 2,
+      "need": "M",
+      "text": "Hand in your finished description notebook to me right here at the end of the lesson."
     },
     {
       "itemIndex": 2,
       "need": "O",
-      "text": "Say to the pupil: Write a longer descriptive passage of six sentences using rich vocabulary and figurative language in your notebook."
+      "text": "Write a paragraph of six sentences describing your favourite place, including details about the weather and the time of day."
     },
     {
       "itemIndex": 3,
       "need": "N",
-      "text": "Say to the pupil: You may share your written description quietly with me at my desk instead of speaking in front of the whole class."
+      "text": "Write your sentence on your slate or notebook first and show it to me before you speak it aloud."
     },
     {
       "itemIndex": 4,
       "need": "E",
-      "text": "Write the short take-home summary lines on the chalkboard: Summary: We learned to write a four-sentence description of a place using sights, sounds, and smells."
-    },
-    {
-      "itemIndex": 4,
-      "need": "M",
-      "text": "Say to the pupil: Show me your completed homework paragraph in your notebook at the start of the next lesson."
+      "text": "Copy these three summary lines into your notebook before you leave: A description tells what we see and feel. Use your pen to write four sentences about a place. Check your spelling before tomorrow."
     }
   ],
   "materials": {
     "board": [
-      "Places We Know",
-      "Model: My small classroom has bright yellow walls and a large wooden desk at the front.",
-      "Through the open window, I can hear the cheerful chirping of birds in the tall neem tree.",
-      "When the afternoon breeze blows inside, it carries the earthy scent of damp soil after rain.",
-      "Include three sentences about what you see, hear, and smell.",
-      "Check if your partner included one detail for sight, one for sound, and one for smell.",
-      "Homework: Write four descriptive sentences in your notebook about your kitchen or your walk to school."
+      "My Favourite Place",
+      "Model Paragraph:",
+      "My favourite place is the old banyan tree near the village well.",
+      "Tall green branches give cool shade when the afternoon sun is hot.",
+      "Little sparrows build nests in the leaves and sing sweet songs.",
+      "Task: Write four sentences describing your favourite place.",
+      "Homework: Copy your corrected four-sentence description neatly."
     ],
     "sheet": [
-      "Write three words that describe the sights, sounds, or smells of your favorite place.",
-      "Copy the three-sentence model paragraph from the chalkboard into your notebook.",
-      "Write your own short description of a place you like using the model as a guide.",
-      "Include one sentence about what you see in your chosen place.",
-      "Include one sentence about what you hear in your chosen place.",
-      "Include one sentence about what you smell in your chosen place.",
-      "Exchange notebooks with your partner and check for sight, sound, and smell details.",
-      "Write four descriptive sentences about your kitchen or your walk to school for homework."
+      "Write the heading My Favourite Place in your notebook.",
+      "Write the first sentence naming your favourite place.",
+      "Write the second sentence telling what you see there.",
+      "Write the third sentence telling what you hear there.",
+      "Write the fourth sentence telling how you feel there.",
+      "Check your spelling and punctuation carefully with your pen."
     ],
     "versions": [
       {
         "need": "E",
-        "note": "Copy this self-contained take-home sheet into your notebook.",
+        "note": "1) What class learned today: We learned to write descriptions of a place using sight and sound details. 2) Worked example: My favourite place is the park. Green grass grows near the tall slide. 3) Practice steps: Write a heading in your notebook, write four sentences about your place, and check your spelling.",
         "items": [
-          "What the class learned today: We learned to write a descriptive paragraph using sights, sounds, and smells.",
-          "Worked example: My small classroom has bright yellow walls and smells of damp soil after rain.",
-          "Practice step 1: Choose a place you know well.",
-          "Practice step 2: Write four sentences describing what you see, hear, and smell in that place in your notebook."
+          "What class learned today: We learned to write descriptions of a place using sight and sound details.",
+          "Worked example: My favourite place is the park. Green grass grows near the tall slide.",
+          "Practice steps: Write a heading in your notebook, write four sentences about your place, and check your spelling."
         ]
       },
       {
         "need": "F",
-        "note": "Tell your description aloud first before writing.",
+        "note": "Listen to spoken sentences at the desk before writing.",
         "items": [
-          "Think of your favorite place and tell your description aloud to the teacher.",
-          "Listen to the teacher's help and write your sentences down in your notebook.",
-          "Include one sentence about what you see.",
-          "Include one sentence about what you hear.",
-          "Include one sentence about what you smell."
+          "Tell your first sentence aloud to me at your desk.",
+          "Tell your second sentence aloud to me at your desk.",
+          "Tell your third sentence aloud to me at your desk.",
+          "Tell your fourth sentence aloud to me at your desk.",
+          "Write down the four sentences you spoke into your notebook."
         ]
       },
       {
         "need": "G",
-        "note": "Complete the extra challenge after finishing the main task.",
+        "note": "Provide extra challenge lines.",
         "items": [
-          "Write three words for sights, sounds, and smells of your favorite place.",
-          "Copy the model paragraph from the chalkboard into your notebook.",
-          "Write your own short description of a place you like in your notebook.",
-          "Include three sentences about what you see, hear, and smell.",
-          "Write a second short paragraph describing a busy marketplace in your notebook."
+          "Write four sentences describing your favourite place.",
+          "Write an extra fifth sentence describing the smells of your place.",
+          "Write an extra sixth sentence describing the sounds of your place."
         ]
       },
       {
         "need": "H",
-        "note": "Read the chalkboard recap first.",
+        "note": "Include a quick recap on adjectives.",
         "items": [
-          "Read the short recap on descriptive words from the chalkboard before you begin.",
-          "Write three words that describe sights, sounds, or smells of a place.",
-          "Copy the model paragraph from the chalkboard into your notebook.",
-          "Write your own three-sentence description using sight, sound, and smell.",
-          "Exchange notebooks with a partner to check your details."
+          "Read recap: Last time we learned how to use adjectives for colour and size.",
+          "Write the heading My Favourite Place in your notebook.",
+          "Write four sentences describing your place using colour and size words."
         ]
       },
       {
         "need": "I",
-        "note": "Sit at the separate desk to complete your work quietly.",
+        "note": "Sit at the front desk alone.",
         "items": [
-          "Sit at the separate desk by yourself to write quietly in your notebook.",
-          "Write three words describing the sights, sounds, or smells of a quiet place.",
-          "Copy the model paragraph from the chalkboard into your notebook.",
-          "Write your own short description using sight, sound, and smell.",
-          "Check your work independently before closing your notebook."
+          "Move to the front desk alone away from your usual seat.",
+          "Write the heading My Favourite Place in your notebook.",
+          "Write four sentences describing your favourite place using your pen."
         ]
       },
       {
         "need": "M",
-        "note": "Show your completed homework paragraph at the start of the lesson.",
+        "note": "Hand in finished notebook at the end of class.",
         "items": [
-          "Have your homework paragraph about your kitchen or walk ready in your notebook.",
-          "Show your completed homework paragraph to the teacher at the start of the lesson.",
-          "Write three words that describe the sights, sounds, or smells of your favorite room.",
-          "Copy the model paragraph from the chalkboard into your notebook.",
-          "Write your own short description of a place you like."
+          "Write four sentences describing your favourite place in your notebook.",
+          "Check your spelling and penmanship.",
+          "Hand in your finished description notebook to me right here at the end of the lesson."
         ]
       },
       {
         "need": "N",
-        "note": "Share your description privately with the teacher.",
+        "note": "Write on slate or notebook first before speaking.",
         "items": [
-          "Write three words describing sights, sounds, or smells of a place.",
-          "Copy the model paragraph from the chalkboard into your notebook.",
-          "Write your own short description of a place you like.",
-          "Share your written description quietly with the teacher at the desk instead of speaking in front of the class.",
-          "Write four descriptive sentences for homework."
+          "Write your sentence on your slate or notebook first.",
+          "Show your written sentence to me before you speak it aloud.",
+          "Read your sentence aloud to the room when called upon."
         ]
       },
       {
         "need": "O",
-        "note": "Write an extended passage using figurative language.",
+        "note": "Write an extended six-sentence paragraph.",
         "items": [
-          "Write three words that describe the sights, sounds, or smells of your favorite place.",
-          "Copy the model paragraph from the chalkboard into your notebook.",
-          "Write a longer descriptive passage of six sentences in your notebook.",
-          "Use rich vocabulary and figurative language in your descriptive passage.",
-          "Exchange your extended notebook passage with a partner to check for details."
+          "Write the heading My Favourite Place in your notebook.",
+          "Write a paragraph of six sentences describing your favourite place.",
+          "Include details about the weather in your sentences.",
+          "Include details about the time of day in your sentences."
         ]
       }
     ],
     "ticket": [
       {
-        "question": "What three types of sensory details should a good place description include?",
-        "answer": "Sight, sound, and smell details."
+        "question": "What two things should a good place description tell the reader?",
+        "answer": "What we see and feel."
       },
       {
-        "question": "In the model paragraph, what sound could be heard through the open window?",
-        "answer": "The cheerful chirping of birds in the tall neem tree."
+        "question": "How many sentences did the chalkboard model paragraph contain?",
+        "answer": "Three sentences."
       },
       {
-        "question": "How many sentences are required for the homework description?",
-        "answer": "Four descriptive sentences."
+        "question": "What should you check before closing your book at home?",
+        "answer": "Spelling."
       }
     ],
     "same": [

@@ -4,7 +4,7 @@ import { SAMPLE_CLASS_LIST, SAMPLE_NOTE_BASE as SAMPLE_NOTE } from './samples';
 import { buildVault, deterministicCandidates, possibleNameCandidates, redact } from './vault';
 import { approvalKey } from './policy';
 import { confirmConstraint, constraintCounts, proposeConstraints, setConstraintKind, setNeed, setShare, unconfirmConstraint } from './constraints';
-import { checkNeed, classSentences, NEEDS_HEADING, needLine, needTemplate, notSentLine, outgoingOf, sharedNeeds, withNeeds } from './needs';
+import { checkNeed, NEEDS_HEADING, needLine, needTemplate, notSentLine, outgoingOf, sharedNeeds, withNeeds } from './needs';
 import { LESSON_NEEDS_HEADING } from './lessonNeeds';
 import { ruleCheckItem } from './conflicts';
 
@@ -173,39 +173,50 @@ describe('a lesson request', () => {
   ]);
   const learning = (id: string, about: string): Constraint => ({ id, kind: 'learning', learn: 'early', text: 'x', source: 'teacher', confirmed: true, share: true, about, need: 'finishes early and needs more to do' });
 
-  it('sends only the sentences about the class, keeping its lines and paragraphs, and the needs by letter', () => {
+  it('sends zero notebook sentences — only the needs by letter — while other tasks keep redaction', () => {
     const out = outgoingOf(note, vault, [learning('l', vault[1].id)], true);
     expect(out.text).toBe(
-      `The class is behind on fractions. The class visits [Place 1] on Friday.\n\nThe hall is shut this week.\n\n${LESSON_NEEDS_HEADING}\nNeed G: finishes early and needs more to do\nUnder "For each need", give an entry for every one of these letters: G.`,
+      `${LESSON_NEEDS_HEADING}\nNeed G: finishes early and needs more to do\nUnder "For each need", give an entry for every one of these letters: G.`,
     );
-    expect(out.notSent).toBe(2);
-    // Only a stand-in still in the text may come back.
-    expect(out.tokens).toEqual(['[Place 1]']);
+    expect(out.notSent).toBe(5);
+    expect(out.tokens).toEqual([]);
     expect(out.noteAsWritten).toBe(false);
     expect(out.violations).toEqual([]);
-    expect(notSentLine(out.notSent!)).toBe('Not sent: 2 sentences about one pupil. Their needs go by letter.');
-    expect(notSentLine(1)).toBe('Not sent: 1 sentence about one pupil. Their needs go by letter.');
+    expect(notSentLine(out.notSent!)).toBe('All 5 sentences of your notebook stay on this computer.');
+    expect(notSentLine(1)).toBe('The 1 sentence of your notebook stays on this computer.');
     // The other tasks still send the whole redacted note.
     expect(outgoingOf(note, vault, []).text).toContain('[Student 1] reads well.');
     expect(outgoingOf(note, vault, []).notSent).toBeUndefined();
   });
 
-  it('leaves out a sentence that says he or she, names a pupil the teacher released, or is nothing but withheld items', () => {
+  it('holds back every sentence of English, Hinglish, and Hindi notes on the lesson path', () => {
     const released = vault.map((e) => (e.surfaces[0] === 'Asha' ? { ...e, withheld: false } : e));
-    expect(classSentences('Asha reads well. Her mother rang. [withheld]. The class sings.', released)).toEqual({ text: 'The class sings.', notSent: 3 });
-    expect(classSentences('Then he left. The room is cold!', vault)).toEqual({ text: 'The room is cold!', notSent: 1 });
-    // A word that only holds "he" is no pronoun.
-    expect(classSentences('The theme is the harvest.', vault)).toEqual({ text: 'The theme is the harvest.', notSent: 0 });
-    expect(classSentences('[withheld] to [Place 1] and [withheld]. The class visits [Place 1] in [withheld] each year.', vault)).toEqual({ text: 'The class visits [Place 1] in [withheld] each year.', notSent: 1 });
+    expect(outgoingOf('Asha reads well. Her mother rang. The class sings.', released, [], true)).toMatchObject({
+      text: '',
+      notSent: 3,
+      noteAsWritten: false,
+      tokens: [],
+    });
+    expect(outgoingOf('Uska phone band hai. Class reads aloud today.', vault, [], true)).toMatchObject({
+      text: '',
+      notSent: 2,
+      noteAsWritten: false,
+      tokens: [],
+    });
+    expect(outgoingOf('वह घर जाती है। वहाँ चित्र लगाएँ।', vault, [], true)).toMatchObject({
+      text: '',
+      notSent: 2,
+      noteAsWritten: false,
+      tokens: [],
+    });
   });
 
-  it('still asks for the as-written tick when nothing is withheld, though a sentence about one pupil is left out', () => {
+  it('never sends notebook text or asks for an as-written tick on a lesson even when nothing is withheld', () => {
     const out = outgoingOf('priya walks home alone. she is quiet.', [], [], true);
-    expect(out.notSent).toBe(1);
+    expect(out.notSent).toBe(2);
     expect(out.tokens).toEqual([]);
-    // "priya" was not found, so it is sent as written: the teacher must say that is what they mean.
-    expect(out.text.startsWith('priya walks home alone.')).toBe(true);
-    expect(out.noteAsWritten).toBe(true);
+    expect(out.text).toBe('');
+    expect(out.noteAsWritten).toBe(false);
   });
 
   it('with nothing about the class, sends the needs alone', () => {
@@ -214,14 +225,12 @@ describe('a lesson request', () => {
     expect(out.tokens).toEqual([]);
   });
 
-  it('still stops what the exit gate stops, in the sentences that are sent and in the need lines', () => {
+  it('never leaks raw phone numbers from the note, and stops unsafe or unacked typed need lines', () => {
     const out = outgoingOf('Ring the office on 98765 43210 before the trip.', [], [], true);
-    expect(out.violations.map((v) => v.what)).toEqual(['98765 43210']);
+    expect(out.text).toBe('');
+    expect(out.violations).toEqual([]);
     const typed = outgoingOf(note, vault, [{ ...learning('l', vault[0].id), need: 'has epilepsy' }], true);
     expect(typed.violations.map((v) => v.what)).toEqual(['epilepsy']);
-    // Hinglish and Devanagari singular pronouns are treated as single-pupil sentences too, while nearby words ("वहाँ") stay intact and retain Devanagari danda.
-    expect(classSentences('Uska phone band hai. Class reads aloud today.', vault)).toEqual({ text: 'Class reads aloud today.', notSent: 1 });
-    expect(classSentences('वह घर जाती है। वहाँ चित्र लगाएँ।', vault)).toEqual({ text: 'वहाँ चित्र लगाएँ।', notSent: 1 });
     // Full exit gate scans assembled withLessonNeeds() output without duplicating typed-need alerts.
     const leakedNumber = outgoingOf(note, vault, [{ ...learning('l', vault[0].id), need: 'Ring 98765 43210' }], true);
     expect(leakedNumber.violations.map((v) => v.what)).toEqual(['98765 43210']);
