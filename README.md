@@ -41,7 +41,7 @@ Every model call goes through Firebase AI Logic (`@firebase/ai`). If an input ca
 
 ## Measured results (Part B Boundary Evaluation + Chrome `158.0.0.0`)
 
-Measured directly on `boundary` commit **`31c2bbf`** (`main-CXeu7Cmh.js`) vs `submitted-fallback` commit **`12b6636`** (`main-BTrXdCy3.js`). Full dataset ([`cases.json`](docs/evals/boundary/cases.json): **45 invented notes** in English, Hinglish, and Devanagari Hindi; **230 seeded private details**; **49 harmless items**), independent `15 / 45` (`33.3%`) audit ([`audit.md`](docs/evals/boundary/audit.md)), reproduction scripts ([`score.mjs`](docs/evals/boundary/score.mjs), [`run-nano-eval.mjs`](docs/evals/boundary/run-nano-eval.mjs)), raw JSON logs, and complete failure list are published in [`docs/evals/boundary/REPORT.md`](docs/evals/boundary/REPORT.md).
+Measured directly on `boundary` commit **`31c2bbf`** (`main-CXeu7Cmh.js`) vs `submitted-fallback` commit **`12b6636`** (`main-BTrXdCy3.js`). The numbers below were measured on `31c2bbf`; the shippable commit `6b4bc01` (`main-dI6gsrEj.js`) differs from it only in the review-screen files (`src/App.tsx`, `src/ui/ReviewCard.tsx`, `src/styles.css`, plus `src/ui/parts.test.tsx`), with `src/core` and `src/ai` unchanged, and a fresh Chrome 158 + Gemini Nano run and offline check on `main-dI6gsrEj.js` produced the exact same `824`-character outgoing text and identical `7` routes. Full dataset ([`cases.json`](docs/evals/boundary/cases.json): **45 invented notes** in English, Hinglish, and Devanagari Hindi; **230 seeded private details**; **49 harmless items**), independent `15 / 45` (`33.3%`) audit ([`audit.md`](docs/evals/boundary/audit.md)), reproduction scripts ([`score.mjs`](docs/evals/boundary/score.mjs), [`run-nano-eval.mjs`](docs/evals/boundary/run-nano-eval.mjs)), raw JSON logs, and complete failure list are published in [`docs/evals/boundary/REPORT.md`](docs/evals/boundary/REPORT.md).
 
 ### 1. Leak measure across 4 arms (`out of 230` seeded details)
 
@@ -66,7 +66,7 @@ Measured directly on `boundary` commit **`31c2bbf`** (`main-CXeu7Cmh.js`) vs `su
 - **6-lesson Cloud vs Local comparison** (`sample`, `c01`, `c06`, `c26`, `c35`, `c42`, [`raw-local-vs-cloud.json`](docs/evals/boundary/raw-local-vs-cloud.json)): Across all `5` runnable lessons (`sample`, `c01`, `c06`, `c35`, `c42`), both accounted for **100%** of sent needs (`12/12`, `2/2`, `2/2`, `2/2`, `0/0`; `0` missing, `0` dropped; Cloud `2,182–4,555 ms`, median `2,478 ms`, `5` stages; Local `5,214–8,894 ms`, median `7,144 ms`, `4` stages). On `c26`, Nano mistook `"6C"` as a withheld place inside `"Class 6C"`, so `assertLessonBoundary` refused both sends cleanly rather than crossing with a blocked token.
 - **Live Chrome 158 recorded run** ([`public/recorded-run.json`](public/recorded-run.json) on `31c2bbf` / `main-CXeu7Cmh.js`): `scan` `6.6 s` (`0` cloud calls), `guard` `20.1 s` (`0` cloud calls), `draft` `4.6 s` (`IN_CLOUD`, `824` chars, `12/12` needs), `materials` `3.5 s` (`IN_CLOUD`, `12/12` needs), `check` `22.6 s` (`0` cloud calls), `fit` `1.0 s` (`0` cloud calls), `label` `0.24 s` (`0` cloud calls), offline fallback `9.8 s` (`ON_DEVICE`).
 - **Reproduce deterministic arms in one command:** `node docs/evals/boundary/score.mjs`
-- **Automated suite & security:** **`508/508` unit tests** across `22` Vitest files, `tsc --noEmit` (`0` errors), `pnpm audit --prod` (`0` known vulnerabilities).
+- **Automated suite & security:** **`511/511` unit tests** across `22` Vitest files, `tsc --noEmit` (`0` errors), `pnpm audit --prod` (`0` known vulnerabilities).
 
 ## Limits
 
@@ -90,7 +90,7 @@ Measured directly on `boundary` commit **`31c2bbf`** (`main-CXeu7Cmh.js`) vs `su
 ```bash
 pnpm install
 pnpm dev                        # http://127.0.0.1:5173
-pnpm test                       # 508 tests across 22 Vitest files
+pnpm test                       # 511 tests across 22 Vitest files
 pnpm typecheck                  # tsc --noEmit
 pnpm build                      # dist/ + service worker
 pnpm audit --prod               # 0 known production vulnerabilities

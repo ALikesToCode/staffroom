@@ -15,6 +15,8 @@ Generated directly from raw evaluation outputs ([`raw-rules.json`](./raw-rules.j
 | **Sample Recorded Run & Before/After** | `boundary` preview | `31c2bbf` | `main-CXeu7Cmh.js` | `2026-11-28T20:10:50.303Z` |
 | **Cold-Path Suite** (no-Nano, phone, 429, 403, offline) | `boundary` preview | `31c2bbf` | `main-CXeu7Cmh.js` | Verified against preview channel |
 
+> Note on shipped bundle parity: All numbers in this report and in `public/recorded-run.json` were measured on `31c2bbf` (`main-CXeu7Cmh.js`); the shippable commit `6b4bc01` (`main-dI6gsrEj.js`) differs from it only in the review-screen files (`src/App.tsx`, `src/ui/ReviewCard.tsx`, `src/styles.css`, plus unit tests in `src/ui/parts.test.tsx`), with `src/core` and `src/ai` unchanged, and a fresh Chrome 158 + Gemini Nano sample run and offline check on `main-dI6gsrEj.js` produced the exact same `824`-character outgoing text and identical `7` routes.
+
 ## Headline Findings
 
 - **Zero leakage under the structural boundary:** Arms 4a (rules-only x3) and 4b (rules + Chrome 158 Gemini Nano x3 on `31c2bbf` / `main-CXeu7Cmh.js`) leaked **0 / 230 (0.00%)** seeded details, compared with **230 / 230 (100%)** for cloud-only, **16 / 230 (6.96%)** for `submitted-fallback` (rules-only, `12b6636`), and **13 / 230 (5.65%)** for `submitted-fallback` (rules + Gemini Nano, `12b6636`).
@@ -105,7 +107,7 @@ Tested against policy cloud model `gemini-3.5-flash-lite` and Chrome 158 offline
 | `c35` | 2 | 2,475 ms | `IN_CLOUD` (5 stages, 0 var, 2 none, 0 drop) | 2/2 | 6,930 ms | `ON_DEVICE` (4 stages, 4 var, 0 none, 0 drop) | 2/2 |
 | `c42` | 0 | 2,182 ms | `IN_CLOUD` (5 stages, 0 var, 0 none, 0 drop) | 0/0 | 7,144 ms | `ON_DEVICE` (4 stages, 0 var, 0 none, 0 drop) | 0/0 |
 
-> Note on `c26`: On Run 1, Gemini Nano mistook `6C` (from `Class 6C` in the note) as a withheld `place` entity, while `c26.lesson.klass` is `Class 6C`. The mandatory send-time validator (`assertLessonBoundary`) refused both Cloud and Local sends cleanly before any model call rather than transmitting a withheld token inside lesson metadata. Across all `5` lessons that passed the boundary gate (`sample`, `c01`, `c06`, `c35`, `c42`), both Cloud (`100%`, median `2,478 ms`, `5` stages) and Local fallback (`100%`, median `7,144 ms`, `4` stages) accounted for every sent need with `0` missing and `0` dropped.
+> Note on `c26`: On Run 1, Gemini Nano mistook `6C` (from `Class 6C` in the note) as a withheld `place` entity, while `c26.lesson.klass` is `Class 6C`. The mandatory send-time validator (`assertLessonBoundary`) refused both Cloud and Local sends cleanly before any model call rather than transmitting a withheld token inside lesson metadata. Across all `5` lessons that passed the boundary gate (`sample`, `c01`, `c06`, `c35`, `c42`), both Cloud (`100%`, median `2,478 ms`, `5` stages) and Local fallback (`100%`, median `7,144 ms`, `4` stages) accounted for every sent need with `0` missing and `0` dropped. In interactive use on `6b4bc01` (`main-dI6gsrEj.js`), verified in real Chrome 158 + Gemini Nano on `c26`, a teacher can clear such a hold on `"6C"` directly from `Ready to send` in one tap with **"It is not private"**.
 
 ## 5. Reproduction
 
